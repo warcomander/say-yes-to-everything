@@ -27,6 +27,9 @@ def check_line(text):
     assert text.strip()
     assert "\n" not in text
     assert "said a podcast" in text
+    # Three escalating beats, in order: wedding, twins, emergency contact.
+    beats = [text.index(word) for word in ("best man", "godfather", "emergency contact")]
+    assert beats == sorted(beats)
     assert text.endswith("emergency contact.")
     return text
 
